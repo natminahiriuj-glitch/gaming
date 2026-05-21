@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPD Gaming SL | Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. VARIABLES & RESET
+           ========================================================================== */
+        :root {
+            --bg-color: #0d0d0d;
+            --bg-card: #141414;
+            --primary: #00ffff;
+            --secondary: #a020f0;
+            --accent: #ff003c;
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+            --font-gaming: 'Orbitron', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --glow-primary: 0 0 10px rgba(0, 255, 255, 0.5), 0 0 20px rgba(0, 255, 255, 0.3);
+            --glow-secondary: 0 0 10px rgba(160, 32, 240, 0.5);
+            --glow-accent: 0 0 10px rgba(255, 0, 60, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+
+        /* ==========================================================================
+           2. LOADING SCREEN & INTERACTIVE UTILITIES
+           ========================================================================== */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #050505;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .loader-title {
+            font-family: var(--font-gaming);
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-shadow: var(--glow-primary);
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            animation: pulse 1.5s infinite alternate;
+        }
+        .loader-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        .loader-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            box-shadow: var(--glow-primary);
+            animation: load 2s forwards ease-in-out;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+            box-shadow: var(--glow-primary);
+        }
+        .custom-cursor-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        /* Canvas Particle Background */
+        #bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           3. NAVIGATION BAR
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: 0.4s;
+            background: rgba(13, 13, 13, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        header.sticky {
+            padding: 12px 8%;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+        .logo {
+            font-family: var(--font-gaming);
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        .logo span {
+            color: var(--primary);
+            text-shadow: var(--glow-primary);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links li {
+            margin-left: 30px;
+        }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: var(--font-gaming);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            box-shadow: var(--glow-accent);
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        /* Audio Toggle Button */
+        .audio-toggle {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font-gaming);
+            font-size: 0.8rem;
+            margin-left: 20px;
+            transition: 0.3s;
+        }
+        .audio-toggle:hover {
+            background: var(--primary);
+            color: var(--bg-color);
+            box-shadow: var(--glow-primary);
+        }
+
+        .menu-btn {
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION
+           ========================================================================== */
+        section {
+            padding: 100px 8% 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        #hero {
+            align-items: flex-start;
+            justify-content: center;
+            background: radial-gradient(circle at 80% 50%, rgba(160, 32, 240, 0.15), transparent 45%);
+        }
+        .hero-tag {
+            font-family: var(--font-gaming);
+            color: var(--accent);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .hero-title {
+            font-family: var(--font-gaming);
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #fff 50%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            height: 35px; /* Keeps layout stable during typing animation */
+        }
+        .hero-subtitle span {
+            color: var(--primary);
+            font-family: var(--font-gaming);
+            font-weight: 700;
+            border-right: 2px solid var(--primary);
+            padding-right: 5px;
+            animation: blink 0.75s step-end infinite;
+        }
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            font-family: var(--font-gaming);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+        .btn-primary:hover {
+            background: var(--primary);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--secondary);
+        }
+        .btn-secondary:hover {
+            background: var(--secondary);
+            box-shadow: var(--glow-secondary);
+            transform: translateY(-3px);
+        }
+
+        /* ==========================================================================
+           5. ABOUT & SKILLS SECTION
+           ========================================================================== */
+        .section-title {
+            font-family: var(--font-gaming);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::before {
+            content: '// ';
+            color: var(--accent);
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .skills-container {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+        .skills-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary);
+        }
+        .skill-box {
+            margin-bottom: 25px;
+        }
+        .skill-box:last-child {
+            margin-bottom: 0;
+        }
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-gaming);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            width: 0%; /* Animated via JS */
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 4px;
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        /* ==========================================================================
+           6. SERVICES SECTION
+           ========================================================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: 0.4s;
+            pointer-events: none;
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .service-card:hover .service-icon {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+        .service-card h3 {
+            font-family: var(--font-gaming);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           7. PROJECTS SECTION
+           ========================================================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s;
+        }
+        .project-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: #222; /* Fallback static geometric backdrop */
+        }
+        /* Gaming Cyberpunk Design placeholder graphic generator using CSS */
+        .project-img-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #151515 25%, #252525 25%, #252525 50%, #151515 50%, #151515 75%, #252525 75%, #252525 100%);
+            background-size: 40px 40px;
+            position: relative;
+        }
+        .project-img-placeholder::after {
+            content: 'READY PLAYER ONE';
+            font-family: var(--font-gaming);
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+        }
+        .project-card:hover .project-img-placeholder::after {
+            color: var(--primary);
+            text-shadow: var(--glow-primary);
+        }
+        .project-card:hover .project-img-wrapper img {
+            transform: scale(1.1);
+        }
+        .project-info {
+            padding: 30px;
+        }
+        .project-title {
+            font-family: var(--font-gaming);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================================================
+           8. GALLERY SECTION
+           ========================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            height: 200px;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .gallery-graphic {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1a0033, #001a33);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s;
+        }
+        .gallery-graphic i {
+            font-size: 2rem;
+            color: rgba(255,255,255,0.3);
+            transition: 0.4s;
+        }
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(160, 32, 240, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.4s;
+        }
+        .gallery-overlay span {
+            font-family: var(--font-gaming);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-item:hover .gallery-graphic {
+            transform: scale(1.05);
+        }
+        .gallery-item:hover .gallery-graphic i {
+            color: var(--primary);
+        }
+
+        /* Lightbox CSS Layout */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5,5,5,0.95);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .lightbox-content {
+            max-width: 80%;
+            max-height: 70%;
+            width: 500px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            box-shadow: var(--glow-primary);
+            position: relative;
+            padding: 20px;
+        }
+        .lightbox-content h3 {
+            font-family: var(--font-gaming);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           9. CONTACT SECTION
+           ========================================================================== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 50px;
+        }
+        .contact-info h3 {
+            font-family: var(--font-gaming);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        .contact-info p {
+            color: var(--text-muted);
+            line-items: 1.8;
+            margin-bottom: 30px;
+        }
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+        .social-icons a {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .social-icons a:hover {
+            color: var(--bg-color);
+            background: var(--primary);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-5px);
+        }
+        .contact-form {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .form-control {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            padding: 10px 0;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: 0.3s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-bottom-color: var(--primary);
+        }
+        .form-group label {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: 0.3s;
+        }
+        .form-control:focus ~ label,
+        .form-control:valid ~ label {
+            top: -15px;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-family: var(--font-gaming);
+        }
+        textarea.form-control {
+            resize: none;
+            height: 100px;
+        }
+        .btn-submit {
+            width: 100%;
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 12px;
+            font-family: var(--font-gaming);
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: var(--glow-accent);
+        }
+        .btn-submit:hover {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 0 25px rgba(255,0,60,0.8);
+        }
+
+        /* ==========================================================================
+           10. FOOTER & BACK TO TOP
+           ========================================================================== */
+        footer {
+            background: #050505;
+            padding: 40px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        footer .logo {
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background: var(--secondary);
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.4s;
+            z-index: 99;
+            box-shadow: var(--glow-secondary);
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: var(--primary);
+            box-shadow: var(--glow-primary);
+            transform: translateY(-3px);
+        }
+
+        /* ==========================================================================
+           11. ANIMATIONS & SCROLL OBSERVER CLASSES
+           ========================================================================== */
+        @keyframes load {
+            to { width: 100%; }
+        }
+        @keyframes pulse {
+            from { opacity: 0.6; text-shadow: 0 0 5px rgba(0,255,255,0.5); }
+            to { opacity: 1; text-shadow: 0 0 20px rgba(0,255,255,1); }
+        }
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary); }
+        }
+
+        /* Fade-in Scroll Animations Setup */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           12. RESPONSIVE DESIGN (MEDIA QUERIES)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .about-container, .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-title {
+                font-size: 3.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 5%;
+            }
+            header.sticky {
+                padding: 15px 5%;
+            }
+            .menu-btn {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: -100vh;
+                left: 0;
+                width: 100%;
+                height: 70vh;
+                background: rgba(13, 13, 13, 0.98);
+                border-bottom: 2px solid var(--primary);
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.5s ease-in-out;
+                pointer-events: none;
+                opacity: 0;
+            }
+            .nav-links.open {
+                top: 0;
+                pointer-events: auto;
+                opacity: 1;
+            }
+            .nav-links li {
+                margin: 20px 0;
+            }
+            .audio-toggle {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            section {
+                padding: 80px 5% 60px;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .custom-cursor, .custom-cursor-dot {
+                display: none; /* Disable complex cursor logic on touchscreens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen Grid -->
+    <div id="loader">
+        <div class="loader-title">SPD GAMING</div>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <!-- Background Engine Particles Asset System -->
+    <canvas id="bg-particles"></canvas>
+
+    <!-- Interactive Interactive Floating Cursor Nodes -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <!-- Header / Navigation Bar -->
+    <header id="navbar">
+        <a href="#hero" class="logo">SPD <span>GAMING</span></a>
+        <div class="menu-btn" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-item active">Home</a></li>
+            <li><a href="#about" class="nav-item">About</a></li>
+            <li><a href="#services" class="nav-item">Services</a></li>
+            <li><a href="#projects" class="nav-item">Projects</a></li>
+            <li><a href="#gallery" class="nav-item">Showcase</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+            <li><button class="audio-toggle" id="audio-btn"><i class="fas fa-volume-mute"></i> BGM</button></li>
+        </ul>
+    </header>
+
+    <!-- Hero Matrix Section -->
+    <section id="hero">
+        <div class="hero-tag">System Initialized</div>
+        <h1 class="hero-title">SPD Gaming SL</h1>
+        <div class="hero-subtitle">Gaming <span id="typing-text"></span></div>
+        <div class="btn-container">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+    </section>
+
+    <!-- About & Engineering Skills Area -->
+    <section id="about" class="reveal">
+        <h2 class="section-title">About Creator</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>Welcome to the digital frontline. SPD Gaming SL represents elite web development fused seamlessly with high-octane gaming aesthetics.</p>
+                <p>We push vanilla architecture (HTML5, CSS3, ES6+) past conventional limits to engineer immersive frameworks, high-end interfaces, and ultra-responsive responsive ecosystems that load at lightning-fast rendering speeds.</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-box">
+                    <div class="skill-info"><span>HTML5 / Semantic Layouts</span><span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-info"><span>CSS3 / Animations / Grid</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-info"><span>JavaScript Functional Matrix</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-info"><span>UI/UX Game HUD System Mechanics</span><span>80%</span></div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="80%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Dynamic Component Grid -->
+    <section id="services" class="reveal">
+        <h2 class="section-title">Core Directives</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-gamepad service-icon"></i>
+                <h3>Gaming Web Layouts</h3>
+                <p>Immersive production systems customized for esport organizations, content creators, and indie game titles.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-layer-group service-icon"></i>
+                <h3>Interactive UI/UX</h3>
+                <p>Advanced HUD designs styled with glowing neon telemetry components to skyrocket click-through ratios.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-code service-icon"></i>
+                <h3>Frontend Optimization</h3>
+                <p>High-fidelity, pure vanilla architecture explicitly audited for seamless sub-second execution speeds.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Application Project Deck -->
+    <section id="projects" class="reveal">
+        <h2 class="section-title">Deployments</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <div class="project-img-placeholder"></div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">CyberPulse Guild Hub</h3>
+                    <p class="project-desc">A premium tactical esports clan layout equipped with localized dynamic team tournament bracket structures.</p>
+                    <a href="#" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.8rem;">Live Demo</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <div class="project-img-placeholder"></div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">NeonVibe Inventory Engine</h3>
+                    <p class="project-desc">A highly real-time modular interface dashboard built with native audio feedback hooks for gaming items.</p>
+                    <a href="#" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.8rem;">Live Demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Lightbox Showcase Display -->
+    <section id="gallery" class="reveal">
+        <h2 class="section-title">Visual Assets</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" data-title="Interface Sector Alpha">
+                <div class="gallery-graphic"><i class="fas fa-shield-halved"></i></div>
+                <div class="gallery-overlay"><span>EXPAND VIEW</span></div>
+            </div>
+            <div class="gallery-item" data-title="Telemetry Array Beta">
+                <div class="gallery-graphic"><i class="fas fa-crosshairs"></i></div>
+                <div class="gallery-overlay"><span>EXPAND VIEW</span></div>
+            </div>
+            <div class="gallery-item" data-title="Quantum Grid Node">
+                <div class="gallery-graphic"><i class="fas fa-terminal"></i></div>
+                <div class="gallery-overlay"><span>EXPAND VIEW</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secure Messaging Input Terminal Form -->
+    <section id="contact" class="reveal">
+        <h2 class="section-title">Establish Uplink</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Transmission Channels</h3>
+                <p>Have an epic concept or an application framework that requires deployment? Secure an open frequency communication route right away.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-twitch"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Transmission Authenticated!');">
+                <div class="form-group">
+                    <input type="text" class="form-control" required>
+                    <label>Operator Signature</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" required>
+                    <label>Sub-Network Email</label>
+                </div>
+                <div class="form-group">
+                    <textarea class="form-control" required></textarea>
+                    <label>Encrypted Message Payload</label>
+                </div>
+                <button type="submit" class="btn-submit">BROADCAST SIGNAL</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Global Application Footer -->
+    <footer>
+        <a href="#hero" class="logo">SPD <span>GAMING</span></a>
+        <p>&copy; 2026 SPD Gaming SL. All Signals Maintained.</p>
+    </footer>
+
+    <!-- Lightbox Functional Modal Element Overlay -->
+    <div class="lightbox" id="lightbox-modal">
+        <div class="lightbox-content">
+            <span class="lightbox-close" id="lightbox-close-btn">&times;</span>
+            <i class="fas fa-atom" style="font-size: 5rem; margin-bottom: 20px; color: var(--primary);"></i>
+            <h3 id="lightbox-title">Asset View</h3>
+            <p style="color: rgba(255,255,255,0.7)">High-Fidelity Virtual Vector Terminal Simulated.</p>
+        </div>
+    </div>
+
+    <!-- Flight Telemetry Back To Top Interaction Control -->
+    <button class="back-to-top" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- ==========================================================================
+         13. JAVASCRIPT APPLICATION CONTROLLER CORE ENGINE
+         ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* Loader Destruction Logic */
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+                triggerSkillBars(); // Starts skill logic early
+            }, 1800);
+
+            /* Custom Fluid Cursor Follower Nodes */
+            const cursor = document.querySelector('.custom-cursor');
+            const cursorDot = document.querySelector('.custom-cursor-dot');
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                cursorDot.style.left = e.clientX + 'px';
+                cursorDot.style.top = e.clientY + 'px';
+            });
+
+            // Expand cursor radius on hovering link modules
+            document.querySelectorAll('a, button, .gallery-item, .form-control').forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    cursor.style.width = '35px';
+                    cursor.style.height = '35px';
+                    cursor.style.borderColor = 'var(--accent)';
+                });
+                item.addEventListener('mouseleave', () => {
+                    cursor.style.width = '20px';
+                    cursor.style.height = '20px';
+                    cursor.style.borderColor = 'var(--primary)';
+                });
+            });
+
+            /* Canvas High Performance Particle System Engine */
+            const canvas = document.getElementById('bg-particles');
+            const ctx = canvas.getContext('2d');
+            let particlesArray = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 0.5;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * -0.6 - 0.1; // Float smoothly upwards
+                    this.color = Math.random() > 0.5 ? 'rgba(0, 255, 255, 0.2)' : 'rgba(160, 32, 240, 0.15)';
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.y < 0) {
+                        this.y = canvas.height;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function initParticles() {
+                particlesArray = [];
+                const particleCount = Math.floor((canvas.width * canvas.height) / 9000);
+                for (let i = 0; i < particleCount; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+            initParticles();
+            window.addEventListener('resize', initParticles);
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particlesArray.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+
+            /* Mobile Navigation Toggle */
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            });
+
+            // Auto Close Menu layout upon hitting navigation targets
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-xmark');
+                });
+            });
+
+            /* Sticky Header & Dynamic Tracking Scroll Controller */
+            const navbar = document.getElementById('navbar');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('section');
+
+            window.addEventListener('scroll', () => {
+                // Toggle Navigation Bar Compress State
+                if (window.scrollY > 50) {
+                    navbar.classList.add('sticky');
+                    scrollTopBtn.classList.add('show');
+                } else {
+                    navbar.classList.remove('sticky');
+                    scrollTopBtn.classList.remove('show');
+                }
+
+                // Section Tracking Activation Hook loop
+                let currentId = '';
+                sections.forEach(sec => {
+                    const top = sec.offsetTop - 160;
+                    if (window.scrollY >= top) {
+                        currentId = sec.getAttribute('id');
+                    }
+                });
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === `#${currentId}`) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            /* Hero Component Autoresolving Text Typer Strings */
+            const typingSpan = document.getElementById('typing-text');
+            const strings = ["Web Developer", "Creative Designer", "UI/UX Architect"];
+            let stringIdx = 0, charIdx = 0, isDeleting = false;
+
+            function processTyping() {
+                const currentStr = strings[stringIdx];
+                if (!isDeleting) {
+                    typingSpan.textContent = currentStr.substring(0, charIdx + 1);
+                    charIdx++;
+                    if (charIdx === currentStr.length) {
+                        isDeleting = true;
+                        setTimeout(processTyping, 2000); // Wait state on completion
+                        return;
+                    }
+                } else {
+                    typingSpan.textContent = currentStr.substring(0, charIdx - 1);
+                    charIdx--;
+                    if (charIdx === 0) {
+                        isDeleting = false;
+                        stringIdx = (stringIdx + 1) % strings.length;
+                    }
+                }
+                setTimeout(processTyping, isDeleting ? 40 : 100);
+            }
+            setTimeout(processTyping, 2200);
+
+            /* Scroll-Driven Lazy Evaluation Reveal Component Animations */
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // If element contains layout metrics graph indicators, deploy them
+                        if(entry.target.id === 'about') triggerSkillBars();
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            function triggerSkillBars() {
+                document.querySelectorAll('.skill-progress').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }
+
+            /* Modular Application Lightbox Processing Systems */
+            const lightbox = document.getElementById('lightbox-modal');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const closeBtn = document.getElementById('lightbox-close-btn');
+
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const title = item.getAttribute('data-title');
+                    lightboxTitle.textContent = title;
+                    lightbox.classList.add('active');
+                });
+            });
+
+            closeBtn.addEventListener('click', () => lightbox.classList.remove('active'));
+            lightbox.addEventListener('click', (e) => {
+                if(e.target === lightbox) lightbox.classList.remove('active');
+            });
+
+            /* Synthesizer Synth-Wave Background Audio Simulation Framework */
+            const audioBtn = document.getElementById('audio-btn');
+            let audioCtx = null;
+            let oscillator = null;
+            let gainNode = null;
+            let isPlaying = false;
+
+            audioBtn.addEventListener('click', () => {
+                if (!isPlaying) {
+                    // Initialize the Web Audio API Context
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    
+                    // Create basic retro cyber ambient pulse loop
+                    oscillator = audioCtx.createOscillator();
+                    gainNode = audioCtx.createGain();
+                    
+                    oscillator.type = 'triangle'; // Smooth sci-fi retro tone
+                    oscillator.frequency.setValueAtTime(55, audioCtx.currentTime); // Low fundamental A1 note
+                    
+                    // Apply continuous modern ambient volume modulation (LFO emulation)
+                    gainNode.gain.setValueAtTime(0.015, audioCtx.currentTime);
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+                    oscillator.start();
+                    
+                    isPlaying = true;
+                    audioBtn.innerHTML = '<i class="fas fa-volume-high"></i> Mute';
+                    audioBtn.style.borderColor = 'var(--accent)';
+                    audioBtn.style.color = 'var(--accent)';
+                } else {
+                    if (oscillator) {
+                        oscillator.stop();
+                        oscillator.disconnect();
+                    }
+                    isPlaying = false;
+                    audioBtn.innerHTML = '<i class="fas fa-volume-mute"></i> BGM';
+                    audioBtn.style.borderColor = 'var(--primary)';
+                    audioBtn.style.color = 'var(--primary)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
